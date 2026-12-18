@@ -1,6 +1,6 @@
 {
   "name": "gladys-rivian",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Rivian vehicles in Gladys Assistant: battery, range, locking, climate control, location.",
   "type": "module",
