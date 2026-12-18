@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10211b"/>
+      <stop offset="1" stop-color="#1b3a2d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- road -->
+  <path d="M0 450 H800" stroke="#2f5846" stroke-width="4"/>
+  <!-- truck silhouette -->
+  <g fill="#f5b800">
+    <path d="M170 400 L190 330 Q198 312 218 312 H360 L420 262 Q432 252 450 252 H520 Q540 252 548 270 L568 330 L610 345 Q630 352 630 372 V400 Z"/>
+  </g>
+  <path d="M440 275 H520 L540 325 H420 Z" fill="#10211b"/>
+  <circle cx="260" cy="410" r="38" fill="#0b1511"/><circle cx="260" cy="410" r="18" fill="#9bb8aa"/>
+  <circle cx="520" cy="410" r="38" fill="#0b1511"/><circle cx="520" cy="410" r="18" fill="#9bb8aa"/>
+  <!-- two headlight bars, Rivian-style stadium lamps -->
+  <rect x="598" y="338" width="44" height="12" rx="6" fill="#fff6c2"/>
+  <!-- battery / charge bolt -->
+  <rect x="300" y="196" width="150" height="62" rx="10" fill="none" stroke="#7ee0a8" stroke-width="6"/>
+  <rect x="450" y="215" width="12" height="24" rx="3" fill="#7ee0a8"/>
+  <rect x="310" y="206" width="100" height="42" rx="5" fill="#7ee0a8"/>
+  <!-- title -->
+  <text x="400" y="130" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#f5b800" letter-spacing="10">RIVIAN</text>
+  <text x="400" y="496" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#9bb8aa">Battery · Range · Lock · Climate · Location</text>
+</svg>

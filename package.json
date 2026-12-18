@@ -2,7 +2,7 @@
   "name": "gladys-rivian",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Rivian vehicles in Gladys Assistant: battery, range, locking, climate control, location.",
   "type": "module",
   "main": "index.js",
   "scripts": {
