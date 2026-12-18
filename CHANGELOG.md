@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Rivian integration, created from the Gladys JavaScript template.
+- Rivian cloud login (email, password, one-time code) with a session kept in `/data`; one device per vehicle of the account.
+- Read-only vehicle features: battery level, range, charge limit, charging, plugged in, doors locked, climate control, cabin temperature, odometer and location.
+- Scene triggers `charging_state_changed` and `lock_state_changed`, scene action `refresh_vehicle`, dashboard widget `vehicle_status`, and the "Test the Rivian connection" action.
+- Manifest texts and documentation in English, French, German and Spanish; the integration is declared cloud-only and limited to the US and Canada.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, weather provider, scene trigger/action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-rivian/commits/main

@@ -7,15 +7,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
-import { SCENE_ACTIONS } from '../src/scenes.js';
-import { WIDGETS } from '../src/widgets.js';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/vehicle.js';
+import { createSceneActions } from '../src/scenes.js';
+import { createWidgets } from '../src/widgets.js';
+import { createFleet } from '../src/devices/index.js';
+import { createFakeClient } from './support/fakeRivian.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
 );
 const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+const fleet = createFleet(createFakeClient());
+const SCENE_ACTIONS = createSceneActions(fleet);
+const WIDGETS = createWidgets(fleet);
 
 // Every list of form fields the manifest can declare (same field grammar).
 const allFields = [
@@ -30,7 +36,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = ['test_connection'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -58,10 +64,7 @@ function isAtLeast(version, required) {
 }
 
 test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+  const handled = new Set(REGISTRY_LEVEL_ACTIONS);
   for (const action of manifest.actions ?? []) {
     assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
   }
@@ -201,4 +204,29 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the integration only uses the cloud, and is limited to the countries Rivian serves', () => {
+  // A Rivian has no local API. `countries` needs Gladys >= 5.3.0.
+  assert.deepEqual(manifest.transports, ['cloud']);
+  assert.ok(manifest.countries.every((code) => /^[A-Z]{2}$/.test(code)));
+  assert.ok(isAtLeast(minGladysVersion(), [5, 3, 0]), 'countries requires gladys_version >= 5.3.0');
+});
+
+test('every multi-language text of the manifest has en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, where) => {
+    if (Array.isArray(node)) node.forEach((item, i) => walk(item, `${where}[${i}]`));
+    else if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['fr', 'de', 'es']) {
+          if (!node[lang]) missing.push(`${where}.${lang}`);
+        }
+      } else {
+        for (const [key, value] of Object.entries(node)) walk(value, `${where}.${key}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });

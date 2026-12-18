@@ -4,78 +4,141 @@
   "name": "Rivian",
   "description": {
     "en": "Rivian vehicles: battery, range, locking, climate control, location",
-    "fr": "Intégration Rivian pour Gladys Assistant.",
-    "de": "Rivian-Integration für Gladys Assistant.",
-    "es": "Integración de Rivian para Gladys Assistant."
+    "fr": "Véhicules Rivian : batterie, autonomie, verrouillage, climatisation, position",
+    "de": "Rivian-Fahrzeuge: Akku, Reichweite, Verriegelung, Klimatisierung, Standort",
+    "es": "Vehículos Rivian: batería, autonomía, cierre, climatización y ubicación"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-rivian:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-rivian/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with your Rivian account (the one of the Rivian mobile app). Rivian may send you a one-time code by SMS or email: enter it in \"One-time code\" and save again. The password is never logged.",
+        "fr": "Connectez-vous avec votre compte Rivian (celui de l'application mobile). Rivian peut envoyer un code à usage unique par SMS ou e-mail : saisissez-le dans « Code à usage unique » puis enregistrez à nouveau. Le mot de passe n'est jamais journalisé.",
+        "de": "Melden Sie sich mit Ihrem Rivian-Konto an (das der mobilen App). Rivian sendet eventuell einen Einmalcode per SMS oder E-Mail: Geben Sie ihn unter „Einmalcode“ ein und speichern Sie erneut. Das Passwort wird nie protokolliert.",
+        "es": "Inicie sesión con su cuenta Rivian (la de la aplicación móvil). Rivian puede enviarle un código de un solo uso por SMS o correo: introdúzcalo en «Código de un solo uso» y guarde de nuevo. La contraseña nunca se registra."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://rivian.com/support",
+          "label": {
+            "en": "Rivian support",
+            "fr": "Support Rivian",
+            "de": "Rivian-Support",
+            "es": "Soporte de Rivian"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Rivian email",
+        "fr": "E-mail Rivian",
+        "de": "Rivian-E-Mail",
+        "es": "Correo de Rivian"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.com",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Rivian password",
+        "fr": "Mot de passe Rivian",
+        "de": "Rivian-Passwort",
+        "es": "Contraseña de Rivian"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "otp_code",
+      "type": "string",
+      "label": {
+        "en": "One-time code",
+        "fr": "Code à usage unique",
+        "de": "Einmalcode",
+        "es": "Código de un solo uso"
+      },
+      "description": {
+        "en": "Only when Rivian asks for it. Leave empty otherwise.",
+        "fr": "Seulement si Rivian le demande. Sinon, laissez vide.",
+        "de": "Nur wenn Rivian danach fragt. Sonst leer lassen.",
+        "es": "Solo cuando Rivian lo pida. Si no, déjelo vacío."
+      },
+      "placeholder": {
+        "en": "e.g. 123456",
+        "fr": "ex. 123456",
+        "de": "z. B. 123456",
+        "es": "p. ej. 123456"
+      },
+      "required": false
+    },
+    {
+      "key": "distance_unit",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Distance unit",
+        "fr": "Unité de distance",
+        "de": "Entfernungseinheit",
+        "es": "Unidad de distancia"
+      },
       "required": false,
-      "default": "celsius",
+      "default": "km",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "km",
+          "label": {
+            "en": "Kilometers",
+            "fr": "Kilomètres",
+            "de": "Kilometer",
+            "es": "Kilómetros"
+          }
+        },
+        {
+          "value": "mile",
+          "label": {
+            "en": "Miles",
+            "fr": "Miles",
+            "de": "Meilen",
+            "es": "Millas"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the vehicles are read, in seconds. Polling too often can keep the vehicle awake and drain its battery.",
+        "fr": "Fréquence de lecture des véhicules, en secondes. Interroger trop souvent peut empêcher le véhicule de dormir et vider sa batterie.",
+        "de": "Wie oft die Fahrzeuge gelesen werden, in Sekunden. Zu häufiges Abfragen kann das Fahrzeug wachhalten und den Akku entladen.",
+        "es": "Frecuencia de lectura de los vehículos, en segundos. Consultar demasiado puede mantener el vehículo despierto y descargar la batería."
       },
       "required": false,
       "default": 300,
@@ -85,95 +148,286 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Rivian connection",
+        "fr": "Tester la connexion Rivian",
+        "de": "Rivian-Verbindung testen",
+        "es": "Probar la conexión con Rivian"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "charging_state_changed",
+      "label": {
+        "en": "Charging state changed",
+        "fr": "État de charge modifié",
+        "de": "Ladezustand geändert",
+        "es": "Estado de carga cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A vehicle started or stopped charging.",
+        "fr": "Un véhicule a commencé ou arrêté de charger.",
+        "de": "Ein Fahrzeug hat das Laden gestartet oder beendet.",
+        "es": "Un vehículo empezó o dejó de cargar."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": false
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Charging",
+            "fr": "Recharge",
+            "de": "Laden",
+            "es": "Carga"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "charging",
+              "label": {
+                "en": "Started",
+                "fr": "Démarrée",
+                "de": "Gestartet",
+                "es": "Iniciada"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Beendet",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Charging state",
+            "fr": "État de charge",
+            "de": "Ladezustand",
+            "es": "Estado de carga"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level",
+            "fr": "Niveau de batterie",
+            "de": "Akkustand",
+            "es": "Nivel de batería"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_state_changed",
+      "label": {
+        "en": "Lock state changed",
+        "fr": "Verrouillage modifié",
+        "de": "Verriegelung geändert",
+        "es": "Cierre cambiado"
+      },
+      "description": {
+        "en": "A vehicle was locked or unlocked.",
+        "fr": "Un véhicule a été verrouillé ou déverrouillé.",
+        "de": "Ein Fahrzeug wurde ver- oder entriegelt.",
+        "es": "Un vehículo fue cerrado o abierto."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": false
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Lock",
+            "fr": "Verrouillage",
+            "de": "Verriegelung",
+            "es": "Cierre"
+          },
+          "options": [
+            {
+              "value": "locked",
+              "label": {
+                "en": "Locked",
+                "fr": "Verrouillé",
+                "de": "Verriegelt",
+                "es": "Cerrado"
+              }
+            },
+            {
+              "value": "unlocked",
+              "label": {
+                "en": "Unlocked",
+                "fr": "Déverrouillé",
+                "de": "Entriegelt",
+                "es": "Abierto"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Lock state",
+            "fr": "État du verrouillage",
+            "de": "Verriegelungszustand",
+            "es": "Estado del cierre"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level",
+            "fr": "Niveau de batterie",
+            "de": "Akkustand",
+            "es": "Nivel de batería"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_vehicle",
+      "label": {
+        "en": "Refresh a vehicle",
+        "fr": "Rafraîchir un véhicule",
+        "de": "Fahrzeug aktualisieren",
+        "es": "Actualizar un vehículo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the vehicle now and return its battery, range, charging and lock state.",
+        "fr": "Lit le véhicule maintenant et renvoie batterie, autonomie, charge et verrouillage.",
+        "de": "Liest das Fahrzeug jetzt und liefert Akku, Reichweite, Laden und Verriegelung.",
+        "es": "Lee el vehículo ahora y devuelve batería, autonomía, carga y cierre."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level",
+            "fr": "Niveau de batterie",
+            "de": "Akkustand",
+            "es": "Nivel de batería"
+          }
+        },
+        {
+          "key": "range",
+          "type": "number",
+          "label": {
+            "en": "Range",
+            "fr": "Autonomie",
+            "de": "Reichweite",
+            "es": "Autonomía"
+          }
+        },
+        {
+          "key": "charging",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Charging",
+            "fr": "En charge",
+            "de": "Lädt",
+            "es": "Cargando"
+          }
+        },
+        {
+          "key": "locked",
+          "type": "boolean",
+          "label": {
+            "en": "Locked",
+            "fr": "Verrouillé",
+            "de": "Verriegelt",
+            "es": "Cerrado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "vehicle_status",
+      "label": {
+        "en": "Rivian vehicle",
+        "fr": "Véhicule Rivian",
+        "de": "Rivian-Fahrzeug",
+        "es": "Vehículo Rivian"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, range, charging, lock and climate state of a vehicle.",
+        "fr": "Batterie, autonomie, charge, verrouillage et climatisation d'un véhicule.",
+        "de": "Akku, Reichweite, Laden, Verriegelung und Klima eines Fahrzeugs.",
+        "es": "Batería, autonomía, carga, cierre y clima de un vehículo."
+      },
+      "icon": "battery-charging",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": false
+        }
+      ],
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["US", "CA"]
 }
