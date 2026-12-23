@@ -73,6 +73,10 @@ const VEHICLE_STATE_QUERY = `query GetVehicleState($vehicleID: String!) {
   }
 }`;
 
+// Deadline of every request: `fetch` alone waits up to 5 minutes for a silent
+// server.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 /** An error the user can act on (bad credentials, one-time code needed...). */
 export class RivianAuthError extends Error {
   constructor(code, message) {
@@ -100,6 +104,7 @@ export function createRivianClient({
         ...headers,
       },
       body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new Error(`Rivian API answered HTTP ${response.status}`);

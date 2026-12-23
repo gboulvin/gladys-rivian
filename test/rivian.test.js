@@ -10,7 +10,7 @@ function scriptedFetch(answers) {
   const calls = [];
   const fetchImpl = async (url, init) => {
     const body = JSON.parse(init.body);
-    calls.push({ url, headers: init.headers, body });
+    calls.push({ url, headers: init.headers, body, signal: init.signal });
     const name = body.query.match(/(?:mutation|query) (\w+)/)[1];
     const answer = answers[name];
     if (!answer) return { ok: false, status: 500, json: async () => ({}) };
@@ -134,4 +134,17 @@ test('getVehicleState returns the telemetry, logout forgets the session', async 
   assert.match(calls.at(-1).body.query, /distanceToEmpty/);
   await client.logout();
   assert.equal(await client.isLoggedIn(), false);
+});
+
+test('every request carries a deadline, so a silent server cannot block the integration', async () => {
+  const { fetchImpl, calls } = scriptedFetch({
+    CreateCSRFToken: csrf,
+    Login: () => ({ data: { login: session } }),
+  });
+  const client = createRivianClient({ fetchImpl, sessionFile: await tempFile() });
+  await client.login({ email: 'me@example.com', password: 'pw' });
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    assert.ok(call.signal instanceof AbortSignal);
+  }
 });
